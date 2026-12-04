@@ -48,5 +48,16 @@
   "markdownlint.config": {
     "MD013": false
   },
-  "extensions.ignoreRecommendations": true
+  "extensions.ignoreRecommendations": true,
+  "editor.accessibilitySupport": "off",
+  "files.autoSave": "afterDelay",
+  "explorer.confirmDragAndDrop": false,
+  "chat.tools.urls.autoApprove": {
+    "https://registry.terraform.io": {
+      "approveRequest": true,
+      "approveResponse": false
+    }
+  },
+  "chat.agentsWindowBanner.enabled": false,
+  "terminal.integrated.stickyScroll.enabled": false
 }
