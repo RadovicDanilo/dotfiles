@@ -117,7 +117,7 @@ require("lazy").setup({
   {
     "folke/flash.nvim",
     event = "VeryLazy",
-    opts = {},
+    opts = { modes = { char = { enabled = false } } },
     keys = {
       { "<leader>s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash Jump" },
     },
@@ -184,22 +184,6 @@ require("lazy").setup({
         },
       })
     end,
-  },
-
-  -- [MARKDOWN RENDERING] High-contrast inline Markdown visualization inside Neovim
-  {
-    'MeanderingProgrammer/render-markdown.nvim',
-    dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' },
-    opts = {},
-    ft = { "markdown" },
-  },
-
-  -- [MARKDOWN PREVIEW] Real-time browser preview wrapper
-  {
-    "iamcco/markdown-preview.nvim",
-    cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
-    ft = { "markdown" },
-    build = function() vim.fn["mkdp#util#install"]() end,
   },
 
   -- [LSP WORKSPACE MANAGER] Mason: Interactive installer UI for LSPs, formatters, and linters
@@ -290,9 +274,6 @@ map("n", "<leader>dd", vim.diagnostic.open_float, { desc = "Show diagnostics" })
 
 -- Ergonomic Home-Row Escape Trigger: Tap 'jk' simultaneously in insert mode
 map("i", "jk", "<Esc>", { silent = true })
-
--- Open Markdown Previews in a Vertical split layout (Space + m + p)
-map("n", "<leader>mp", ":vsplit | MarkdownPreview<CR>", { desc = "Markdown Live Preview (Vertical Split)" })
 
 -- Visual feedback animation when copying text ("Yank Highlight")
 vim.api.nvim_create_autocmd("TextYankPost", {

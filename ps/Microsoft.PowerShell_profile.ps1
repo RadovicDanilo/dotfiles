@@ -25,11 +25,10 @@ if (Get-Command fzf -ErrorAction SilentlyContinue) {
 }
 
 # --- Common Functions & Aliases ---
-function cd { code @args }
 function c { Clear-Host }
 function v { nvim @args }
 function n { notepad++ @args }
-function profile { code $PROFILE }
+function profile { nvim $PROFILE }
 function touch { New-Item -ItemType File -Name $args }
 function which { Get-Command $args | Select-Object -ExpandProperty Definition }
 function gcam { git add .; git commit -m "$args" }
@@ -47,6 +46,11 @@ if (Get-Command zoxide -ErrorAction SilentlyContinue) {
 }
 
 # Starship (Prompt)
+$starshipBin = Join-Path $env:ProgramFiles 'starship\bin'
+if ((Test-Path (Join-Path $starshipBin 'starship.exe')) -and (($env:Path -split ';') -notcontains $starshipBin)) {
+    $env:Path = "$starshipBin;$env:Path"
+}
+
 if (Get-Command starship -ErrorAction SilentlyContinue) {
     Invoke-Expression (&starship init powershell)
 }
