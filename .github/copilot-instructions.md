@@ -1,5 +1,7 @@
 # Dotfiles Repository Instructions
 
+Use the cheapest model possible, like Luna.
+
 ## Source of truth
 
 This repository is the single source of truth for the user's configuration files. The files in this checkout are linked from their normal macOS configuration locations, including the Neovim configuration at `nvim/init.lua`. Make configuration changes in this repository, not by editing the linked files at their target locations.

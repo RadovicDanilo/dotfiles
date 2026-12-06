@@ -23,7 +23,13 @@
   "files.insertFinalNewline": true,
   "files.trimFinalNewlines": true,
   "terminal.integrated.defaultProfile.osx": "zsh",
-  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "terminal.integrated.defaultProfile.windows": "PowerShell 7",
+  "terminal.integrated.profiles.windows": {
+    "PowerShell 7": {
+      "path": "pwsh.exe",
+      "icon": "terminal-powershell"
+    }
+  },
   "terminal.external.osxExec": "WezTerm.app",
   "terminal.integrated.confirmOnExit": "never",
   "terminal.integrated.scrollback": 50000,

@@ -25,7 +25,9 @@ if (Get-Command fzf -ErrorAction SilentlyContinue) {
 }
 
 # --- Common Functions & Aliases ---
-function c { code @args }
+function cd { code @args }
+function c { Clear-Host }
+function v { nvim @args }
 function n { notepad++ @args }
 function profile { code $PROFILE }
 function touch { New-Item -ItemType File -Name $args }
